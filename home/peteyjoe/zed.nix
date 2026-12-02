@@ -28,6 +28,8 @@
       rustfmt
       clippy
       gcc
+      sql-formatter
+      texlab
     ];
 
     extensions = [
@@ -40,6 +42,8 @@
       "dockerfile"
       "git-firefly"
       "pug"
+      "sql"
+      "latex"
       "catppuccin"
       "catppuccin-icons"
     ];
@@ -67,8 +71,11 @@
 
       load_direnv = "direct";
 
-      # Use the NixOS-compatible server instead of Zed's downloaded binary.
+      # Use NixOS-compatible servers instead of Zed's downloaded binaries.
       lsp.rust-analyzer.binary.path = lib.getExe pkgs.rust-analyzer;
+      lsp.texlab.binary.path = lib.getExe pkgs.texlab;
+
+      languages.SQL.formatter.external.command = "sql-formatter";
 
       telemetry = {
         diagnostics = false;
