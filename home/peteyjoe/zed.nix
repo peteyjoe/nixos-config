@@ -22,6 +22,12 @@
       basedpyright
       haskell-language-server
       nodejs
+      rust-analyzer
+      rustc
+      cargo
+      rustfmt
+      clippy
+      gcc
     ];
 
     extensions = [
@@ -60,6 +66,9 @@
       semantic_tokens = "combined";
 
       load_direnv = "direct";
+
+      # Use the NixOS-compatible server instead of Zed's downloaded binary.
+      lsp.rust-analyzer.binary.path = lib.getExe pkgs.rust-analyzer;
 
       telemetry = {
         diagnostics = false;
