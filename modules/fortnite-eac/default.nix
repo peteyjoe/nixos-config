@@ -147,11 +147,17 @@ in
     # `systemctl daemon-reload`.
     security.polkit.enablePkexecWrapper = true;
 
-    # pkexec sets PATH=/usr/sbin:/usr/bin:/sbin:/bin:/root/bin, where NixOS has
-    # no systemctl.
     systemd.tmpfiles.rules = [
+      # pkexec sets PATH=/usr/sbin:/usr/bin:/sbin:/bin:/root/bin, where NixOS
+      # has no systemctl.
       "d /usr/sbin 0755 root root -"
       "L+ /usr/sbin/systemctl - - - - /run/current-system/sw/bin/systemctl"
+
+      # The installer only creates the last level of its directories
+      # (e.g. /usr/lib/systemd/system/sockets.target.d), and NixOS has no
+      # /usr/lib or /usr/local.
+      "d /usr/lib/systemd/system 0755 root root -"
+      "d /usr/local/bin 0755 root root -"
     ];
   };
 }
