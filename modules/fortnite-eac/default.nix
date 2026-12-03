@@ -133,5 +133,25 @@ in
     # out of tree.
     boot.extraModulePackages = lib.mkForce [ ];
     virtualisation.virtualbox.host.enable = lib.mkForce false;
+
+    # The Easy Anti-Cheat service installer (EasyAntiCheat_EOS_Setup, extracted
+    # to /tmp by the game) is a generic dynamically linked Linux binary, which
+    # NixOS's stub-ld refuses to run (exit 127). nix-ld's defaults cover the
+    # libraries it links (libsystemd, libgcc_s, libc), and nix-ld falls back to
+    # them without NIX_LD, which matters because pkexec clears the environment.
+    programs.nix-ld.enable = true;
+
+    # The installer re-runs itself as root through pkexec. It then installs
+    # /usr/local/bin/easyanticheat_eos and easyanticheat_eos.{service,socket}
+    # in /usr/lib/systemd/system (which this systemd reads) and runs
+    # `systemctl daemon-reload`.
+    security.polkit.enablePkexecWrapper = true;
+
+    # pkexec sets PATH=/usr/sbin:/usr/bin:/sbin:/bin:/root/bin, where NixOS has
+    # no systemctl.
+    systemd.tmpfiles.rules = [
+      "d /usr/sbin 0755 root root -"
+      "L+ /usr/sbin/systemctl - - - - /run/current-system/sw/bin/systemctl"
+    ];
   };
 }
