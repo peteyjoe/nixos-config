@@ -25,6 +25,12 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Secure Boot for big-juan.
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v1.2.0";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
   };
 
   outputs =
@@ -36,6 +42,7 @@
       home-manager-unstable,
       sops-nix,
       disko,
+      lanzaboote,
       ...
     }:
 
@@ -64,6 +71,7 @@
         big-juan = mkSystem nixpkgs-unstable [
           ./hosts/big-juan
           disko.nixosModules.disko
+          lanzaboote.nixosModules.lanzaboote
           home-manager-unstable.nixosModules.home-manager
 
           {

@@ -5,11 +5,13 @@
     ./disko.nix
     ./hardware-configuration.nix
     ./networking.nix
+    ./secure-boot.nix
 
     ../../modules/shared/base.nix
     ../../modules/shared/base-desktop.nix
     ../../modules/shared/desktop-packages.nix
     ../../modules/shared/steam.nix
+    ../../modules/fortnite-eac
   ];
 
   powerManagement.cpuFreqGovernor = "performance";
