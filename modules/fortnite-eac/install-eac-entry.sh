@@ -18,8 +18,14 @@ spec="$toplevel/specialisation/$SPEC_NAME"
 entry="$ESP/loader/entries/cachyos-eac.conf"
 loader_efi_path='\EFI\cachyos-eac\systemd-bootx64.efi'
 
+# `nixos-rebuild switch --specialisation fortnite` passes the specialisation
+# itself, which has no specialisation/ directory. nixos-rebuild has already
+# pointed the system profile at the new parent system, so use that.
 if [ ! -e "$spec/kernel" ]; then
-    echo "install-eac-entry: $toplevel has no '$SPEC_NAME' specialisation, leaving the EAC entry unchanged" >&2
+    spec=/nix/var/nix/profiles/system/specialisation/$SPEC_NAME
+fi
+if [ ! -e "$spec/kernel" ]; then
+    echo "install-eac-entry: no '$SPEC_NAME' specialisation in $toplevel or the system profile, leaving the EAC entry unchanged" >&2
     exit 0
 fi
 spec=$(readlink -f "$spec")
